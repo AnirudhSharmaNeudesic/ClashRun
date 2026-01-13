@@ -1,17 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
-import { LandingPage } from '../screens/landingPage';
 
-type ScreenContentProps = {
-  children?: React.ReactNode;
-  title?: string;
-  path?: string;
-};
-
-export const ScreenContent = ({ children }: ScreenContentProps) => {
+export const ScreenContent = ({ children }: { children: React.ReactNode }) => {
   return (
-    <View className="w-full flex-1 items-center justify-center bg-white">
-      <LandingPage />
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
       {children}
     </View>
   );

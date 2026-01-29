@@ -1,9 +1,26 @@
 import { Text, View, Image, TextInput, TouchableOpacity, Button } from 'react-native';
 import React, { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../auth.js';
 export default function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [token, setToken] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
-    const navigation = useNavigation<any>();
+  const navigation = useNavigation<any>();
+
+  const handleLogin = async () => {
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      const idToken = await user.getIdToken();
+      setToken(idToken);
+      console.log('Login successful, token:', idToken);
+    } catch (error) {
+      console.error('Login failed:', error);
+    }
+  };
   return (
     <View
       style={{
@@ -39,6 +56,11 @@ export default function Login() {
 
         <TextInput
           placeholder="Enter your email"
+          value={email}
+          onChangeText={(text) => {
+            setEmail(text);
+            console.log('Email:', text);
+          }}
           placeholderTextColor="#6b8ea4"
           style={{
             flex: 1,
@@ -64,6 +86,8 @@ export default function Login() {
         }}>
         <TextInput
           placeholder="Enter your password"
+          value={password}
+          onChangeText={(text) => setPassword(text)}
           placeholderTextColor="#6b8ea4"
           secureTextEntry={!passwordVisible}
           style={{
@@ -90,6 +114,7 @@ export default function Login() {
       </View>
       <View style={{ marginLeft: 40, marginTop: 30 }}>
         <TouchableOpacity
+          onPress={handleLogin}
           style={{
             width: 180,
             height: 50,

@@ -4,13 +4,15 @@ import { PluseRing } from '../components/PluseRing';
 import Login from 'components/Login';
 
 export const LandingPage = () => {
+
+  
   return (
     <ImageBackground
-      source={require('../assets/clashRunBgImage.jpg')} // <-- your background image
+      source={require('../assets/clashRunBgImage.jpg')}
       resizeMode="cover"
-      className="w-full flex-1">
-      <View className="w-full flex-1 bg-[#0c0e12]/85">
-        <View className="items-center pt-6" style={{ marginTop: 40 }}>
+      style={{ flex: 1 }}>
+      <View className="w-full flex-1 bg-[#0c0e12]/85" style={{ justifyContent: 'center', alignItems: 'center' }}>
+        <View className="items-center pt-6" style={{ marginTop: 40, alignItems: 'center' }}>
           <PluseRing size={120} delay={0} />
           <PluseRing size={120} delay={600} />
           <PluseRing size={120} delay={1200} />
